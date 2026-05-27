@@ -1,0 +1,14 @@
+[Unit]
+Description=EPOS B20 mute button bridge (hidraw -> KEY_MUTE via uinput)
+Documentation=https://github.com/tsobieszek/epos-b20-mute-bridge
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/epos-b20-mute
+Restart=always
+RestartSec=2
+# No start-rate limit: device may be unplugged for extended periods.
+StartLimitIntervalSec=0
+
+[Install]
+WantedBy=default.target

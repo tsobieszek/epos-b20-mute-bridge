@@ -1,0 +1,15 @@
+# Stable symlink + seat-user access for the EPOS B20 vendor HID interface.
+# Mute button reports arrive on this node (interface 3, EP 0x88 IN).
+#
+# Use ENV{} (populated by 60-persistent-hidraw.rules via usb_id builtin) instead
+# of ATTRS{} to avoid the parent-device anchor constraint: mixing bInterfaceNumber
+# (on the USB interface node) with idVendor/idProduct (on the USB device node, one
+# level higher) would cause ATTRS matching to silently fail once anchored at the
+# higher node.
+SUBSYSTEM=="hidraw", \
+    ENV{ID_VENDOR_ID}=="1395", ENV{ID_MODEL_ID}=="009f", \
+    ENV{ID_USB_INTERFACE_NUM}=="03", \
+    TAG+="uaccess", SYMLINK+="epos-b20-mute"
+
+# Allow the seat user (and systemd --user services) to open /dev/uinput.
+KERNEL=="uinput", TAG+="uaccess", OPTIONS+="static_node=uinput"

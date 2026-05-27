@@ -1,0 +1,12 @@
+[package]
+name = "epos-b20-mute"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+evdev = "0.12"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
